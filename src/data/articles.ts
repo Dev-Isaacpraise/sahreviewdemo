@@ -21,16 +21,5 @@ export const articles: Article[] = [
   { id: 'c8', title: 'Book Review', author: 'Joseph Abuh', affiliation: '', pages: '189-195', category: 'current', pdf: '/assets/sample-current-8.pdf', journalId: 'jlle' },
   { id: 'c9', title: 'A Comparative Study of Igala and Yoruba Phonological Processes', author: 'Atadoga Francis Tijani', affiliation: '', pages: '196-217', category: 'current', pdf: '/assets/sample-current-9.pdf', journalId: 'jlle' },
 
-  // Archive samples for JLLE (10)
-  { id: 'a1', title: 'Historical Perspectives on Language Education', author: 'C. Historian', affiliation: 'Department of History, University of Ibadan', pages: '101-112', category: 'archive', pdf: '/assets/sample-archive-1.pdf', journalId: 'jlle' },
-  { id: 'a2', title: 'Reflections on Literary Criticism', author: 'L. Critic', affiliation: 'Literature Studies Centre, Federal University', pages: '113-124', category: 'archive', pdf: '/assets/sample-archive-2.pdf', journalId: 'jlle' },
-  { id: 'a3', title: 'Historical Language Landscapes', author: 'M. Philologist', affiliation: 'Linguistics Unit, University of Lagos', pages: '125-136', category: 'archive', pdf: '/assets/sample-archive-3.pdf', journalId: 'jlle' },
-  { id: 'a4', title: 'The Role of Education in Society', author: 'N. Analyst', affiliation: 'Education Policy Institute, University of Nigeria', pages: '137-148', category: 'archive', pdf: '/assets/sample-archive-4.pdf', journalId: 'jlle' },
-  { id: 'a5', title: 'Language and Memory', author: 'O. Cultural', affiliation: 'Centre for Cultural Studies, Ahmadu Bello University', pages: '149-160', category: 'archive', pdf: '/assets/sample-archive-5.pdf', journalId: 'jlle' },
-  { id: 'a6', title: 'Literary Theory and Practice', author: 'P. Theorist', affiliation: 'Literature Lab, University of Ibadan', pages: '161-172', category: 'archive', pdf: '/assets/sample-archive-6.pdf', journalId: 'jlle' },
-  { id: 'a7', title: 'Language Rights and Social Change', author: 'Q. Jurist', affiliation: 'Faculty of Law, University of Abuja', pages: '173-184', category: 'archive', pdf: '/assets/sample-archive-7.pdf', journalId: 'jlle' },
-  { id: 'a8', title: 'Early Childhood Language Education', author: 'R. Educator', affiliation: 'School of Education, University of Benin', pages: '185-196', category: 'archive', pdf: '/assets/sample-archive-8.pdf', journalId: 'jlle' },
-  { id: 'a9', title: 'Language Ecology Research', author: 'S. Ecologist', affiliation: 'Linguistics Research Centre, University of Port Harcourt', pages: '197-208', category: 'archive', pdf: '/assets/sample-archive-9.pdf', journalId: 'jlle' },
-  { id: 'a10', title: 'Historical Linguistics Review', author: 'T. Philologist', affiliation: 'Institute of Linguistic Studies, University of Ibadan', pages: '209-220', category: 'archive', pdf: '/assets/sample-archive-10.pdf', journalId: 'jlle' }
 ]
 
