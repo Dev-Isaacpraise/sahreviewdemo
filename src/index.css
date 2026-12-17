@@ -216,6 +216,14 @@
 .publication-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 0.7rem; }
 .publication-actions .text-link { white-space: nowrap; font-size: 0.72rem; }
 .empty-state { margin: 0; padding: 2rem; color: hsl(var(--muted-foreground) / 0.7); background: hsl(var(--muted)); border: 1px solid hsl(var(--border) / 0.12); font-size: 0.88rem; }
+.archive-search { max-width: 620px; margin: -1.5rem 0 2.5rem; }
+.archive-search > label { display: block; margin-bottom: 0.55rem; font-size: 0.76rem; font-weight: 700; }
+.archive-search-control { display: flex; align-items: center; gap: 0.75rem; border-bottom: 1px solid hsl(var(--border) / 0.32); }
+.archive-search-control input { width: 100%; min-height: 48px; padding: 0.65rem 0; color: hsl(var(--foreground)); background: transparent; border: 0; outline: 0; font: inherit; font-size: 0.9rem; }
+.archive-search-control input::placeholder { color: hsl(var(--muted-foreground) / 0.55); }
+.archive-search-control:focus-within { border-bottom-color: hsl(var(--brand)); box-shadow: 0 1px hsl(var(--brand)); }
+.archive-search-control button { flex: 0 0 auto; padding: 0.45rem 0; color: hsl(var(--brand)); background: transparent; border: 0; font: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+.archive-search-count { margin: 0.55rem 0 0; color: hsl(var(--muted-foreground) / 0.68); font-size: 0.75rem; }
 
 .journal-detail-hero { position: relative; overflow: hidden; padding: clamp(1.5rem, 5vw, 4rem); background: hsl(var(--foreground)); color: hsl(var(--background)); }
 .journal-back { position: relative; z-index: 1; display: inline-flex; margin-bottom: 2.6rem; color: hsl(var(--background)); opacity: 0.78; }
