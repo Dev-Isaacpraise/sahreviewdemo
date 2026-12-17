@@ -1,42 +1,54 @@
-import React, {useState} from 'react'
-import { Link } from 'react-router-dom'
+import React, { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 
-export default function Navbar(){
+const navigation = [
+  { label: 'Journal', to: '/journal' },
+  { label: 'Books', to: '/books' },
+  { label: 'Literature', to: '/literature' },
+]
+
+export default function Navbar() {
   const [open, setOpen] = useState(false)
-  
+
   return (
-    <header className="bg-gradient-to-r from-cyan-50 via-blue-50 to-purple-50 shadow-md border-b-2 border-cyan-200">
-      <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-        <Link to="/" className="flex items-center space-x-2 group">
-          <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 via-blue-500 to-purple-500 rounded-lg flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all transform group-hover:scale-110">
-            <span className="text-white font-bold text-lg">SAH</span>
-          </div>
-          <span className="text-xl font-semibold bg-gradient-to-r from-cyan-600 via-blue-600 to-purple-600 bg-clip-text text-transparent">scholarsacademichub</span>
+    <header className="site-header">
+      <div className="site-header-inner">
+        <Link to="/" className="site-brand" aria-label="Scholars Academic Hub home" onClick={() => setOpen(false)}>
+          <span className="site-brand-mark" aria-hidden="true">S</span>
+          <span className="site-brand-copy">
+            <strong>Scholars Academic Hub</strong>
+            <span>Research · Reading · Ideas</span>
+          </span>
         </Link>
 
-        <nav className="hidden md:flex space-x-6 items-center text-sm">
-          <Link to="/journal" className="px-4 py-2 rounded-lg font-medium text-slate-700 hover:bg-gradient-to-r hover:from-purple-500 hover:to-pink-500 hover:text-white transition-all duration-300">Journal</Link>
-          <Link to="/books" className="px-4 py-2 rounded-lg font-medium text-slate-700 hover:bg-gradient-to-r hover:from-orange-500 hover:to-amber-500 hover:text-white transition-all duration-300">Books</Link>
-          <Link to="/literature" className="px-4 py-2 rounded-lg font-medium text-slate-700 hover:bg-gradient-to-r hover:from-indigo-500 hover:to-blue-500 hover:text-white transition-all duration-300">Literature</Link>
+        <nav className="site-nav" aria-label="Main navigation">
+          {navigation.map((item) => (
+            <NavLink key={item.to} to={item.to} className="site-nav-link">{item.label}</NavLink>
+          ))}
+          <Link to="/submissions" className="site-nav-cta">Submit research <span aria-hidden="true">↗</span></Link>
         </nav>
 
-        <div className="md:hidden">
-          <button onClick={() => setOpen(!open)} className="p-2 rounded focus:outline-none">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={open ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
-            </svg>
-          </button>
-        </div>
+        <button
+          type="button"
+          className="mobile-menu-button"
+          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          onClick={() => setOpen((isOpen) => !isOpen)}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
+            <path d={open ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          </svg>
+        </button>
       </div>
 
       {open && (
-        <div className="md:hidden border-t-2 border-cyan-200 bg-gradient-to-b from-white to-cyan-50">
-          <div className="px-4 py-3 space-y-2">
-            <Link to="/journal" onClick={() => setOpen(false)} className="block px-4 py-2 rounded-lg font-medium text-slate-700 hover:bg-gradient-to-r hover:from-purple-500 hover:to-pink-500 hover:text-white transition-all duration-300">Journal</Link>
-            <Link to="/books" onClick={() => setOpen(false)} className="block px-4 py-2 rounded-lg font-medium text-slate-700 hover:bg-gradient-to-r hover:from-orange-500 hover:to-amber-500 hover:text-white transition-all duration-300">Books</Link>
-            <Link to="/literature" onClick={() => setOpen(false)} className="block px-4 py-2 rounded-lg font-medium text-slate-700 hover:bg-gradient-to-r hover:from-indigo-500 hover:to-blue-500 hover:text-white transition-all duration-300">Literature</Link>
-          </div>
-        </div>
+        <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
+          {navigation.map((item) => (
+            <NavLink key={item.to} to={item.to} onClick={() => setOpen(false)} className="site-nav-link">{item.label}</NavLink>
+          ))}
+          <Link to="/submissions" onClick={() => setOpen(false)} className="site-nav-link">Submit research</Link>
+        </nav>
       )}
     </header>
   )

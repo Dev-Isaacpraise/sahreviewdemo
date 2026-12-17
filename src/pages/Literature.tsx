@@ -2,29 +2,22 @@ import React from 'react'
 
 export default function Literature(){
   return (
-    <div className="space-y-6">
-      <div className="bg-gradient-to-r from-teal-500 to-cyan-500 rounded-lg shadow-lg p-6 mb-6">
-        <h1 className="text-4xl font-bold text-white mb-2">Literature</h1>
-        <p className="text-white/90">
-          Explore our collection of literary works, essays, and critical analyses.
-        </p>
-      </div>
-      
-      <section className="bg-gradient-to-br from-teal-50 via-cyan-50 to-blue-50 rounded-lg shadow-lg p-8 border-2 border-teal-200">
-        <h2 className="text-2xl font-semibold mb-4 bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent">Coming Soon</h2>
-        <p className="text-slate-700 mb-6">
-          Our literature section is currently under development. Check back soon for a curated collection of literary works, essays, and critical analyses.
-        </p>
-        
-        <div className="bg-white/60 backdrop-blur-sm rounded-lg p-6 border border-teal-200">
-          <h3 className="text-xl font-semibold mb-3 text-teal-700">Submission Guidelines</h3>
-          <p className="text-slate-700">
-            For submission, contact <a className="text-teal-600 hover:text-teal-700 font-medium" href="mailto:scholarsacademichub@gmail.com">scholarsacademichub@gmail.com</a>
-          </p>
+    <div className="page-shell">
+      <header className="page-intro">
+        <p className="eyebrow"><span className="eyebrow-dot" />A SPACE FOR THE WRITTEN WORD</p>
+        <h1 className="page-title">Literature, read<br /><em>with new eyes.</em></h1>
+        <p className="page-description">A growing collection of literary work, essays, and critical perspectives.</p>
+      </header>
+      <section className="coming-soon-panel" aria-labelledby="literature-coming-soon">
+        <div className="coming-soon-mark" aria-hidden="true">L</div>
+        <div><p className="eyebrow">IN DEVELOPMENT</p><h2 id="literature-coming-soon">A new collection is taking shape.</h2>
+          <p>Our literature section is being prepared. Check back soon for a curated collection of literary works, essays, and critical analyses.</p>
         </div>
+      </section>
+      <section className="author-note">
+        <div><p className="eyebrow">CONTRIBUTE</p><h2>Help shape the collection.</h2></div>
+        <p>For submission inquiries, contact <a href="mailto:scholarsacademichub@gmail.com">scholarsacademichub@gmail.com</a>.</p>
       </section>
     </div>
   )
 }
-
-

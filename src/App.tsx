@@ -8,6 +8,7 @@ import Current from './pages/Current'
 import Archive from './pages/Archive'
 import JournalArticle from './pages/JournalArticle'
 import Submissions from './pages/Submissions'
+import About from './pages/About'
 import Books from './pages/Books'
 import Literature from './pages/Literature'
 
@@ -24,6 +25,7 @@ export default function App(){
         <Route path="/books" element={<Books/>} />
         <Route path="/literature" element={<Literature/>} />
         <Route path="/submissions" element={<Submissions/>} />
+        <Route path="/about" element={<About/>} />
       </Routes>
     </Layout>
   )
