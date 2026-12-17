@@ -31,12 +31,12 @@ export default function Home() {
             <span>Peer-reviewed research<br />Open to readers everywhere</span>
           </div>
         </div>
-        <div className="home-hero-art" aria-label="A collection of books representing scholarship and reading">
-          <div className="art-edition">THE LATEST EDITION <span>VOL. 04 / NO. 02</span></div>
+        <div className="home-hero-art">
+          <div className="art-edition">CURRENT ISSUE <span>JULY 2026</span></div>
           <div className="art-rule" />
           <img src="/assets/hero_books.png" alt="A row of colorful books" />
           <div className="art-caption">
-            <span>JULY 2026</span>
+            <span>OPEN ACCESS</span>
             <span>LANGUAGES · LITERATURE · EDUCATION</span>
           </div>
           <span className="art-index" aria-hidden="true">SAH / 26</span>
@@ -48,7 +48,7 @@ export default function Home() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">THE CURRENT ISSUE</p>
-            <h2 id="issue-title">Fresh thinking,<br className="mobile-break" /> just published.</h2>
+            <h2 id="issue-title">Ideas in the current issue.</h2>
           </div>
           <Link to="/journal/jlle/current" className="text-link section-action">View all 16 articles <ArrowIcon /></Link>
         </div>
