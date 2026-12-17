@@ -34,7 +34,11 @@ export default function Archive(){
         </Link>
       </div>
       <div className="grid gap-4">
-        {archived.map((a, index) => (
+        {archived.length === 0 ? (
+          <p className="rounded-lg border border-slate-200 bg-slate-50 p-6 text-slate-600" role="status">
+            No archived articles are available right now.
+          </p>
+        ) : archived.map((a, index) => (
           <div key={a.id} className={`bg-gradient-to-r ${colorGradients[index % colorGradients.length]} p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-between`}>
             <div className="flex-1 pr-4">
               <Link to={`/journal/article/${a.id}`} className="font-semibold text-lg text-white hover:text-white/90 block">
