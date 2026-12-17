@@ -1,11 +1,16 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
-export default function Footer(){
+export default function Footer() {
   return (
-    <footer className="bg-gradient-to-r from-slate-800 via-slate-900 to-slate-800 border-t-4 border-cyan-500 mt-8">
-      <div className="container mx-auto px-4 py-6 text-sm text-center">
-        <div className="text-white/90">© {new Date().getFullYear()} scholarsacademichub. All rights reserved.</div>
-        <div className="mt-2">Contact: <a className="text-cyan-400 hover:text-cyan-300 font-medium transition-colors" href="mailto:journaloflanglinglitedu@gmail.com">journaloflanglinglitedu@gmail.com</a></div>
+    <footer className="site-footer">
+      <div className="site-footer-inner">
+        <Link to="/" className="site-footer-brand">
+          <span className="site-brand-mark" aria-hidden="true">S</span>
+          <span>Scholars Academic Hub</span>
+        </Link>
+        <span className="site-footer-note">© {new Date().getFullYear()} · A publishing platform of Kogi State College of Education Ankpa</span>
+        <a href="mailto:journaloflanglinglitedu@gmail.com">Contact the editors ↗</a>
       </div>
     </footer>
   )

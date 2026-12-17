@@ -1,133 +1,112 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { articles } from '../data/articles'
 
-export default function Home(){
+const featuredArticles = articles.slice(0, 3)
+
+function ArrowIcon() {
   return (
-    <div className="space-y-12">
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-cyan-400 via-teal-500 to-emerald-500 rounded-lg shadow-2xl overflow-hidden min-h-[450px] md:min-h-[500px]">
-        {/* Decorative Elements */}
-        <div className="absolute inset-0 overflow-hidden">
-          {/* Dots Pattern */}
-          <div className="absolute top-20 right-20 w-2 h-2 bg-white/30 rounded-full"></div>
-          <div className="absolute top-40 right-32 w-1.5 h-1.5 bg-white/20 rounded-full"></div>
-          <div className="absolute top-60 right-16 w-2.5 h-2.5 bg-white/25 rounded-full"></div>
-          <div className="absolute top-32 left-1/4 w-1 h-1 bg-white/20 rounded-full"></div>
-          <div className="absolute top-52 left-1/3 w-1.5 h-1.5 bg-white/25 rounded-full"></div>
-          
-          {/* Circles */}
-          <div className="absolute top-16 left-1/2 w-32 h-32 border border-white/10 rounded-full"></div>
-          <div className="absolute bottom-32 right-1/4 w-24 h-24 border border-white/15 rounded-full"></div>
-          <div className="absolute top-1/3 right-1/3 w-16 h-16 border border-white/10 rounded-full"></div>
-        </div>
+    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4">
+      <path d="M4.167 10h11.666M10 4.167 15.833 10 10 15.833" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
 
-        <div className="relative container mx-auto px-4 sm:px-6 md:px-8 lg:px-12 py-8 sm:py-12 md:py-16 lg:py-20">
-          <div className="grid md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 items-center">
-            {/* Left Side - Content */}
-            <div className="relative z-10 pl-2 sm:pl-4 md:pl-6">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-3 sm:mb-4 md:mb-6 leading-tight">
-                Scholars Academic Hub
-              </h1>
-              <div className="text-base sm:text-lg md:text-xl text-white/90 mb-4 sm:mb-6 md:mb-8 leading-relaxed max-w-xl space-y-4">
-                <p>
-                  Your gateway to academic excellence.
-                </p>
-                <p>
-                  Explore Academic Journals, books across disciplines, and all genres of literature from leading scholars worldwide.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2 sm:gap-3 md:gap-4">
-                <Link 
-                  to="/journal" 
-                  className="px-6 md:px-8 py-3 md:py-4 bg-white text-cyan-600 rounded-full font-semibold hover:bg-cyan-50 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 text-sm md:text-base"
-                >
-                  Explore Journals
-                </Link>
-                <Link 
-                  to="/books" 
-                  className="px-6 md:px-8 py-3 md:py-4 border-2 border-white text-white rounded-full font-semibold hover:bg-white/10 transition-all duration-300 text-sm md:text-base"
-                >
-                  Browse Books
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Side - Books Image */}
-            <div className="relative z-10 flex items-end justify-center md:justify-end pr-2 sm:pr-4 md:pr-6 mt-4 md:mt-0">
-              <div className="relative w-full max-w-xs sm:max-w-xl md:max-w-2xl">
-                {/* Shelf Base - Increased size and made responsive */}
-                <div className="absolute -bottom-1 sm:-bottom-1 md:-bottom-2 left-0 right-0 h-8 sm:h-10 md:h-14 lg:h-16 bg-gradient-to-b from-cyan-600/90 via-teal-600/90 to-emerald-600/90 rounded-t-lg sm:rounded-t-xl md:rounded-t-2xl shadow-2xl transform scale-x-[1.05] sm:scale-x-[1.06] md:scale-x-[1.08]"></div>
-                {/* Books Image */}
-                <img 
-                  src="/assets/hero_books.png"  
-                  className="relative z-10 w-full h-auto object-contain drop-shadow-2xl scale-105 sm:scale-110 md:scale-125"
-                  style={{ filter: 'drop-shadow(0 25px 50px rgba(0,0,0,0.3))' }}
-                />
-              </div>
-            </div>
+export default function Home() {
+  return (
+    <div className="home-page">
+      <section className="home-hero" aria-labelledby="home-title">
+        <div className="home-hero-copy">
+          <p className="eyebrow"><span className="eyebrow-dot" />Independent scholarship, shared openly</p>
+          <h1 id="home-title">Ideas worth<br /><span>reading.</span></h1>
+          <p className="home-hero-description">
+            A home for thoughtful research, new perspectives, and the people moving knowledge forward.
+          </p>
+          <div className="home-hero-actions">
+            <Link to="/journal" className="button button-primary">Explore the journal <ArrowIcon /></Link>
+            <Link to="/submissions" className="text-link">Submit your research <ArrowIcon /></Link>
           </div>
+          <div className="hero-trust-line">
+            <span className="trust-mark" aria-hidden="true">S</span>
+            <span>Peer-reviewed research<br />Open to readers everywhere</span>
+          </div>
+        </div>
+        <div className="home-hero-art" aria-label="A collection of books representing scholarship and reading">
+          <div className="art-edition">THE LATEST EDITION <span>VOL. 04 / NO. 02</span></div>
+          <div className="art-rule" />
+          <img src="/assets/hero_books.png" alt="A row of colorful books" />
+          <div className="art-caption">
+            <span>JULY 2026</span>
+            <span>LANGUAGES · LITERATURE · EDUCATION</span>
+          </div>
+          <span className="art-index" aria-hidden="true">SAH / 26</span>
+        </div>
+        <div className="hero-bottom-note"><span>01</span><span>RESEARCH FOR A WIDER WORLD</span></div>
+      </section>
+
+      <section className="issue-section" aria-labelledby="issue-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">THE CURRENT ISSUE</p>
+            <h2 id="issue-title">Fresh thinking,<br className="mobile-break" /> just published.</h2>
+          </div>
+          <Link to="/journal/jlle/current" className="text-link section-action">View all 16 articles <ArrowIcon /></Link>
+        </div>
+        <div className="article-list">
+          {featuredArticles.map((article, index) => (
+            <Link to={`/journal/article/${article.id}`} className="article-row" key={article.id}>
+              <span className="article-number">0{index + 1}</span>
+              <div className="article-copy">
+                <p className="article-kicker">JOURNAL OF LANGUAGES, LITERATURE AND EDUCATION</p>
+                <h3>{article.title}</h3>
+                <p className="article-author">{article.author}</p>
+              </div>
+              <span className="article-arrow" aria-hidden="true"><ArrowIcon /></span>
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* Main Sections */}
-      <div className="grid md:grid-cols-3 gap-8">
-        {/* Journal Section */}
-        <Link to="/journal" className="bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg shadow-lg p-8 hover:shadow-xl transition-all duration-300 group transform hover:-translate-y-2">
-          <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-4 group-hover:bg-white/30 transition-colors">
-            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-            </svg>
-          </div>
-          <h2 className="text-2xl font-bold mb-2 text-white group-hover:text-white transition-colors">Journal</h2>
-          <p className="text-white/90">
-            Access peer-reviewed articles, current issues, and archives from leading academic journals.
-          </p>
+      <section className="pathways-section" aria-label="Explore the hub">
+        <Link to="/journal" className="pathway pathway-featured">
+          <span className="pathway-label">01 / JOURNALS</span>
+          <span className="pathway-title">Research with<br />room to travel.</span>
+          <span className="pathway-bottom">Browse peer-reviewed work <ArrowIcon /></span>
         </Link>
-
-        {/* Books Section */}
-        <Link to="/books" className="bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg shadow-lg p-8 hover:shadow-xl transition-all duration-300 group transform hover:-translate-y-2">
-          <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-4 group-hover:bg-white/30 transition-colors">
-            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-            </svg>
-          </div>
-          <h2 className="text-2xl font-bold mb-2 text-white group-hover:text-white transition-colors">Books</h2>
-          <p className="text-white/90">
-            Browse our collection of academic books, monographs, and research publications.
-          </p>
+        <Link to="/books" className="pathway">
+          <span className="pathway-label">02 / BOOKS</span>
+          <span className="pathway-title">Ideas, in<br />their own volume.</span>
+          <span className="pathway-bottom">Explore books <ArrowIcon /></span>
         </Link>
-
-        {/* Literature Section */}
-        <Link to="/literature" className="bg-gradient-to-br from-teal-500 to-cyan-500 rounded-lg shadow-lg p-8 hover:shadow-xl transition-all duration-300 group transform hover:-translate-y-2">
-          <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-4 group-hover:bg-white/30 transition-colors">
-            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-          </div>
-          <h2 className="text-2xl font-bold mb-2 text-white group-hover:text-white transition-colors">Literature</h2>
-          <p className="text-white/90">
-            Discover literary works, essays, and critical analyses from renowned authors.
-          </p>
+        <Link to="/literature" className="pathway">
+          <span className="pathway-label">03 / LITERATURE</span>
+          <span className="pathway-title">Words that<br />stay with us.</span>
+          <span className="pathway-bottom">Read literature <ArrowIcon /></span>
         </Link>
-      </div>
+      </section>
 
-      {/* About Section */}
-      <section className="bg-gradient-to-br from-cyan-50 via-blue-50 to-teal-50 rounded-lg shadow-lg p-8 md:p-12 border-2 border-cyan-200">
-        <h2 className="text-3xl font-bold mb-6 bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">About Scholars Academic Hub</h2>
-        <div className="prose max-w-none text-slate-700 space-y-4">
-          <p>
-            Scholars Academic Hub, a premier online platform of the School of Languages, Kogi State College of Education Ankpa, Nigeria, is dedicated to publishing high-quality, peer-reviewed research across various disciplines. Our mission is to provide a dynamic space for scholars, researchers, and academics to share their work, foster collaboration, and contribute to the advancement of knowledge.
-          </p>
-          <p>
-            We publish online journals and books that cater to a wide range of academic fields, including sciences, humanities, social sciences, and more. Our publications are rigorously peer-reviewed, ensuring that our content meets the highest standards of academic excellence.
-          </p>
-          <p>
-            At Scholars Academic Hub, we believe in making knowledge accessible to all. Our open-access model allows readers from around the world to access and engage with our content, thereby promoting global knowledge sharing and collaboration.
-          </p>
-          <p>
-            Join us in our pursuit of academic excellence and innovation. Submit your work, engage with our community, and contribute to the growth of knowledge.
-          </p>
+      <section className="mission-section" aria-labelledby="mission-title">
+        <p className="eyebrow">WHY WE PUBLISH</p>
+        <div className="mission-content">
+          <h2 id="mission-title">Knowledge grows<br />when it can be <span>shared.</span></h2>
+          <div className="mission-detail">
+            <p>Scholars Academic Hub is a publishing platform of the School of Languages, Kogi State College of Education Ankpa. We bring rigorous, peer-reviewed research to a wider community—across languages, literature, education, and beyond.</p>
+            <Link to="/about" className="text-link">Meet the hub <ArrowIcon /></Link>
+          </div>
         </div>
+        <div className="mission-principles">
+          <div><span className="principle-mark">01</span><span>Thoughtful peer review</span></div>
+          <div><span className="principle-mark">02</span><span>Knowledge without borders</span></div>
+          <div><span className="principle-mark">03</span><span>A platform for new voices</span></div>
+        </div>
+      </section>
+
+      <section className="submission-banner" aria-labelledby="submission-title">
+        <div>
+          <p className="eyebrow">FOR AUTHORS &amp; RESEARCHERS</p>
+          <h2 id="submission-title">Have something<br />to contribute?</h2>
+        </div>
+        <Link to="/submissions" className="button button-light">Submission guidelines <ArrowIcon /></Link>
       </section>
     </div>
   )
