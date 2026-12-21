@@ -16,7 +16,7 @@ export default function JournalArticle(){
       <article className="article-detail">
         <p className="eyebrow"><span className="eyebrow-dot" />{parentJournal?.title || 'SCHOLARS ACADEMIC HUB'} · PP. {article.pages}</p>
         <h1>{article.title.split('"').map((part, index) => index % 2 === 1 ? <em key={index}>“{part}”</em> : part)}</h1>
-        <div className="article-byline"><p><strong>{article.author}</strong>{article.affiliation ? <span>{article.affiliation}</span> : null}</p><a href={article.pdf} target="_blank" rel="noopener noreferrer" className="button button-primary">Read full article <span aria-hidden="true">↗</span></a></div>
+        <div className="article-byline"><p><strong>{article.author}</strong>{article.affiliation ? <span>{article.affiliation}</span> : null}</p><a href={article.pdf} type="application/pdf" className="button button-primary">Open full article PDF <span aria-hidden="true">↗</span></a></div>
         <div className="article-availability"><span className="availability-mark" aria-hidden="true">PDF</span><p>The complete article is available in the original PDF document.</p></div>
       </article>
     </div>

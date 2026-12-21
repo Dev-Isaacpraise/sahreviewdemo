@@ -19,7 +19,10 @@ export default function Current(){
           <p className="page-description">New perspectives and peer-reviewed research, open to readers everywhere.</p>
         </div>
         <div className="page-actions">
-          {id === 'jlle' && <a href="/assets/jllle-july-2026-preliminary-pages.pdf" target="_blank" rel="noopener noreferrer" className="button button-primary">Preliminary pages PDF <span aria-hidden="true">↗</span></a>}
+          {id === 'jlle' && <>
+            <a href="/assets/jllle-july-2026-preliminary-pages.pdf" type="application/pdf" className="button button-primary">Open preliminary pages PDF <span aria-hidden="true">↗</span></a>
+            <a href="/assets/jllle-july-2026-preliminary-pages.pdf" download className="text-link">Download PDF <span aria-hidden="true">↓</span></a>
+          </>}
           <Link to={id ? `/journal/${id}` : '/journal'} className="text-link">← Back to journals</Link>
         </div>
       </header>
@@ -35,7 +38,8 @@ export default function Current(){
               </div>
               <div className="publication-actions">
                 <Link to={`/journal/article/${article.id}`} className="text-link">Read article <span aria-hidden="true">↗</span></Link>
-                <a href={article.pdf} target="_blank" rel="noopener noreferrer" className="text-link">PDF <span aria-hidden="true">↗</span></a>
+                <a href={article.pdf} type="application/pdf" className="text-link">Open PDF <span aria-hidden="true">↗</span></a>
+                <a href={article.pdf} download className="text-link">Download PDF <span aria-hidden="true">↓</span></a>
               </div>
             </article>
           ))}

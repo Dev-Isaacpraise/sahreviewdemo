@@ -17,31 +17,23 @@ export default function Home() {
     <div className="home-page">
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-hero-copy">
-          <p className="eyebrow"><span className="eyebrow-dot" />Independent scholarship, shared openly</p>
-          <h1 id="home-title">Ideas worth<br /><span>reading.</span></h1>
+          <p className="eyebrow"><span className="eyebrow-dot" />A thoughtful home for open scholarship</p>
+          <h1 id="home-title">A world of ideas,<br /><span>within reach.</span></h1>
           <p className="home-hero-description">
-            A home for thoughtful research, new perspectives, and the people moving knowledge forward.
+            Explore peer-reviewed research, meaningful writing, and new perspectives from our scholarly community.
           </p>
           <div className="home-hero-actions">
-            <Link to="/journal" className="button button-primary">Explore the journal <ArrowIcon /></Link>
-            <Link to="/submissions" className="text-link">Submit your research <ArrowIcon /></Link>
-          </div>
-          <div className="hero-trust-line">
-            <span className="trust-mark" aria-hidden="true">S</span>
-            <span>Peer-reviewed research<br />Open to readers everywhere</span>
+            <Link to="/journal" className="button button-primary">Browse the collection <ArrowIcon /></Link>
+            <Link to="/books" className="text-link">Discover books <ArrowIcon /></Link>
           </div>
         </div>
-        <div className="home-hero-art">
-          <div className="art-edition">CURRENT ISSUE <span>JULY 2026</span></div>
-          <div className="art-rule" />
-          <img src="/assets/hero_books.png" alt="A row of colorful books" />
-          <div className="art-caption">
-            <span>OPEN ACCESS</span>
-            <span>LANGUAGES · LITERATURE · EDUCATION</span>
-          </div>
-          <span className="art-index" aria-hidden="true">SAH / 26</span>
+        <div className="home-hero-art" aria-label="A selection of books from the Scholars Academic Hub library">
+          <div className="floating-note floating-note-left"><span>OPEN ACCESS</span><strong>Knowledge<br />for everyone</strong></div>
+          <div className="floating-note floating-note-right"><span>THE LATEST ISSUE</span><strong>Research<br />worth sharing</strong></div>
+          <img src="/assets/hero_books.png" alt="Colorful books representing the Scholars Academic Hub collection" />
+          <div className="art-caption"><span>JOURNALS</span><span>BOOKS</span><span>LITERATURE</span></div>
         </div>
-        <div className="hero-bottom-note"><span>01</span><span>RESEARCH FOR A WIDER WORLD</span></div>
+        <div className="hero-bottom-note"><span>INDEPENDENT SCHOLARSHIP, SHARED OPENLY</span><Link to="/journal" className="text-link">Explore the collection <ArrowIcon /></Link></div>
       </section>
 
       <section className="issue-section" aria-labelledby="issue-title">
