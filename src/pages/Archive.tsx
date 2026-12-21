@@ -72,7 +72,8 @@ export default function Archive(){
               </div>
               <div className="publication-actions">
                 <Link to={`/journal/article/${article.id}`} className="text-link">Read article <span aria-hidden="true">↗</span></Link>
-                <a href={article.pdf} target="_blank" rel="noopener noreferrer" className="text-link">PDF <span aria-hidden="true">↗</span></a>
+                <a href={article.pdf} type="application/pdf" className="text-link">Open PDF <span aria-hidden="true">↗</span></a>
+                <a href={article.pdf} download className="text-link">Download PDF <span aria-hidden="true">↓</span></a>
               </div>
             </article>
           ))}
