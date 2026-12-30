@@ -14,7 +14,7 @@ export default function Navbar() {
     <header className="site-header">
       <div className="site-header-inner">
         <Link to="/" className="site-brand" aria-label="Scholars Academic Hub home" onClick={() => setOpen(false)}>
-          <span className="site-brand-mark" aria-hidden="true">S</span>
+          <img src="/assets/logo.png" alt="" className="site-brand-logo" />
           <span className="site-brand-copy">
             <strong>Scholars Academic Hub</strong>
             <span>Research · Reading · Ideas</span>

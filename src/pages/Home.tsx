@@ -17,7 +17,6 @@ export default function Home() {
     <div className="home-page">
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-hero-copy">
-          <p className="eyebrow"><span className="eyebrow-dot" />A thoughtful home for open scholarship</p>
           <h1 id="home-title">A world of ideas,<br /><span>within reach.</span></h1>
           <p className="home-hero-description">
             Explore peer-reviewed research, meaningful writing, and new perspectives from our scholarly community.
