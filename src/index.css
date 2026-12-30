@@ -179,7 +179,17 @@
   .floating-note-left { top: 7%; left: 0; }
   .floating-note-right { right: 0; bottom: 12%; }
   .art-caption { right: 4%; left: 4%; font-size: 0.48rem; }
-  .hero-bottom-note { right: 0; left: 0; gap: 1rem; font-size: 0.49rem; letter-spacing: 0.08em; }
+  .hero-bottom-note {
+    right: 1.25rem;
+    left: 1.25rem;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.55rem;
+    text-align: center;
+    font-size: 0.49rem;
+    letter-spacing: 0.08em;
+  }
   .issue-section { padding: 3.5rem 0.75rem; }
   .section-heading { align-items: start; flex-direction: column; gap: 1.2rem; }
   .section-heading h2 { font-size: 2.35rem; }
@@ -213,7 +223,7 @@
   .floating-note { width: 108px; }
   .floating-note-left { left: -0.25rem; }
   .floating-note-right { right: -0.25rem; }
-  .hero-bottom-note { align-items: flex-start; flex-direction: column; gap: 0.45rem; }
+  .hero-bottom-note { right: 1rem; left: 1rem; gap: 0.45rem; }
   .issue-section, .mission-section { padding-inline: 0.5rem; }
   .section-heading h2 { font-size: 2.1rem; }
   .article-row { grid-template-columns: 24px minmax(0, 1fr) 18px; gap: 0.55rem; }
